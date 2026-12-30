@@ -1,0 +1,293 @@
+Screens:
+  TelaMenu:
+    Properties:
+      Fill: =If(varMenuEscuro, RGBA(18, 21, 28, 1), RGBA(238, 241, 245, 1))
+      OnVisible: =Select(btnMenuConfig)
+    Children:
+      - conMenu:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            BorderThickness: =0
+            DropShadow: =DropShadow.None
+            Fill: =ColorValue(varMenu.Fundo)
+            Height: =Parent.Height
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =If(varMenuFechado, 76, 272)
+            X: =0
+            Y: =0
+          Children:
+            - imgMenuFundo:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =Parent.Height
+                  Image: |-
+                    ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='" & Self.Width & "' height='" & Self.Height & "'><path d='M" & (Self.Width - 0.5) & " 0V" & Self.Height & "M16 72.5h" & (Self.Width - 32) & "M16 " & (Self.Height - 76.5) & "h" & (Self.Width - 32) & "' stroke='" & varMenu.Linha & "'/><rect x='19' y='17' width='38' height='38' rx='10' fill='#FFFFFF' stroke='" & varMenu.Linha & "'/><image x='26' y='24' width='24' height='24' href='" & varMenu.Logo & "'/></svg>")
+                  ImagePosition: =ImagePosition.Stretch
+                  Width: =Parent.Width
+            - lblMenuTitulo:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =ColorValue(varMenu.Texto)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =24
+                  PaddingLeft: =0
+                  Size: =13
+                  Text: =varMenu.Titulo
+                  Visible: =!varMenuFechado
+                  Width: =150
+                  Wrap: =false
+                  X: =68
+                  Y: =16
+            - lblMenuSub:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =ColorValue(varMenu.Apoio)
+                  Font: =Font.'Open Sans'
+                  Height: =18
+                  PaddingLeft: =0
+                  Size: =8.5
+                  Text: =varMenu.Subtitulo
+                  Visible: =!varMenuFechado
+                  Width: =150
+                  Wrap: =false
+                  X: =68
+                  Y: =38
+            - imgMenuAbre:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =32
+                  Image: |-
+                    ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke='" & varMenu.Apoio & "' stroke-width='1.7' stroke-linejoin='round'><rect x='7' y='8.5' width='18' height='15' rx='3'/><path d='M" & If(varMenuFechado, "19", "13") & " 8.500v15'/></svg>")
+                  ImagePosition: =ImagePosition.Stretch
+                  Width: =32
+                  X: =If(varMenuFechado, 22, 228)
+                  Y: =If(varMenuFechado, 80, 20)
+            - btnMenuAbre:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderThickness: =0
+                  Color: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  FocusedBorderColor: =ColorValue(varMenu.Destaque)
+                  FocusedBorderThickness: =2
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(0, 0, 0, 0)
+                  HoverFill: =ColorFade(ColorValue(varMenu.Fundo), -6%)
+                  PressedColor: =RGBA(0, 0, 0, 0)
+                  PressedFill: =ColorFade(ColorValue(varMenu.Fundo), -10%)
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Text: =""
+                  Height: =32
+                  OnSelect: =Set(varMenuFechado, !varMenuFechado)
+                  Tooltip: =If(varMenuFechado, "Abrir menu", "Recolher menu")
+                  Width: =32
+                  X: =imgMenuAbre.X
+                  Y: =imgMenuAbre.Y
+            - galMenu:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                  Height: =Parent.Height - Self.Y - 84
+                  Items: |-
+                    =Filter(
+                      Table(
+                        {Id: "s1", Tipo: "secao", Pai: "", Nome: "GERAL", Icone: ""},
+                        {Id: "inicio", Tipo: "item", Pai: "", Nome: "Início", Icone: "<path d='M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z'/>"},
+                        {Id: "projetos", Tipo: "item", Pai: "", Nome: "Projetos", Icone: "<rect x='3.5' y='5' width='11' height='3.6' rx='1.2'/><rect x='7.5' y='10.2' width='12' height='3.6' rx='1.2'/><rect x='5.5' y='15.4' width='9' height='3.6' rx='1.2'/>"},
+                        {Id: "andamento", Tipo: "sub", Pai: "projetos", Nome: "Em andamento", Icone: ""},
+                        {Id: "concluidos", Tipo: "sub", Pai: "projetos", Nome: "Concluídos", Icone: ""},
+                        {Id: "indicadores", Tipo: "item", Pai: "", Nome: "Indicadores", Icone: "<path d='M4 20V4M4 20h16'/><path d='M8.5 16v-4M13 16V8M17.5 16v-6'/>"},
+                        {Id: "relatorios", Tipo: "item", Pai: "", Nome: "Relatórios", Icone: "<path d='M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z'/><path d='M9 12h6M9 16h4'/>"},
+                        {Id: "s2", Tipo: "secao", Pai: "", Nome: "ADMINISTRAR", Icone: ""},
+                        {Id: "equipe", Tipo: "item", Pai: "", Nome: "Equipe", Icone: "<circle cx='9' cy='8.5' r='3.3'/><path d='M3 19.5c.4-3.4 2.8-5.2 6-5.200s5.6 1.8 6 5.2'/><path d='M16 5.600a3.2 3.2 0 0 1 0 5.900M18 14.800c1.7.8 2.7 2.4 3 4.7'/>"},
+                        {Id: "ajustes", Tipo: "item", Pai: "", Nome: "Ajustes", Icone: "<path d='M4 7h9M18 7h2M4 17h2M11 17h9'/><circle cx='15.5' cy='7' r='2.3'/><circle cx='8.5' cy='17' r='2.3'/>"}
+                      ),
+                      Tipo <> "sub" || (!varMenuFechado && Pai = varMenuGrupo)
+                    )
+                  ShowScrollbar: =false
+                  TemplatePadding: =0
+                  TemplateSize: =42
+                  Width: =Parent.Width
+                  Y: =If(varMenuFechado, 118, 82)
+                Children:
+                  - btnMenuItem:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderThickness: =0
+                        Color: =RGBA(0, 0, 0, 0)
+                        Fill: =If(ThisItem.Id = varMenuItem, ColorValue(varMenu.Destaque), RGBA(0, 0, 0, 0))
+                        FocusedBorderColor: =ColorValue(varMenu.Destaque)
+                        FocusedBorderThickness: =2
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(0, 0, 0, 0)
+                        HoverFill: =If(ThisItem.Id = varMenuItem, ColorValue(varMenu.Destaque), ColorFade(ColorValue(varMenu.Fundo), -6%))
+                        PressedColor: =RGBA(0, 0, 0, 0)
+                        PressedFill: =ColorFade(ColorValue(varMenu.Fundo), -10%)
+                        RadiusBottomLeft: =9
+                        RadiusBottomRight: =9
+                        RadiusTopLeft: =9
+                        RadiusTopRight: =9
+                        Text: =""
+                        Height: =38
+                        OnSelect: |-
+                          =Set(varMenuItem, ThisItem.Id);
+                          If(ThisItem.Tipo = "item", Set(varMenuGrupo, If(varMenuGrupo = ThisItem.Id, "", ThisItem.Id)));
+                          // Navegação: uma linha por tela do seu app
+                          // Switch(ThisItem.Id, "inicio", Navigate(TelaInicio), "projetos", Navigate(TelaProjetos))
+                          Set(varMenuData, Now())
+                        Tooltip: =ThisItem.Nome
+                        Visible: =ThisItem.Tipo <> "secao"
+                        Width: =Parent.TemplateWidth - 24
+                        X: =12
+                        Y: =2
+                  - imgMenuIcone:
+                      Control: Image@2.2.3
+                      Properties:
+                        Height: =22
+                        Image: |-
+                          ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" & If(ThisItem.Id = varMenuItem, varMenu.TextoDestaque, varMenu.Apoio) & "' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>" & Switch(ThisItem.Tipo, "item", ThisItem.Icone, "sub", "<circle cx='12' cy='12' r='2.5'/>", If(varMenuFechado, "<path d='M2 12h20'/>", "")) & "</svg>")
+                        OnSelect: =Select(btnMenuItem)
+                        Width: =22
+                        X: =27
+                        Y: =10
+                  - lblMenuNome:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =ColorValue(If(ThisItem.Tipo = "secao", varMenu.Apoio, ThisItem.Id = varMenuItem, varMenu.TextoDestaque, varMenu.Texto))
+                        Font: =Font.'Open Sans'
+                        FontWeight: =If(ThisItem.Tipo = "sub", FontWeight.Normal, FontWeight.Semibold)
+                        Height: =38
+                        OnSelect: =Select(btnMenuItem)
+                        PaddingLeft: =0
+                        Size: =If(ThisItem.Tipo = "secao", 8.5, 11)
+                        Text: =ThisItem.Nome
+                        Visible: =!varMenuFechado
+                        Width: =Parent.TemplateWidth - Self.X - 20
+                        Wrap: =false
+                        X: =If(ThisItem.Tipo = "secao", 22, 60)
+                        Y: =2
+            - imgMenuUser:
+                Control: Image@2.2.3
+                Properties:
+                  Height: =40
+                  Image: =User().Image
+                  ImagePosition: =ImagePosition.Fill
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Tooltip: =User().FullName
+                  Width: =40
+                  X: =18
+                  Y: =Parent.Height - 58
+            - lblMenuUser:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =ColorValue(varMenu.Texto)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =22
+                  PaddingLeft: =0
+                  Size: =10.5
+                  Text: =User().FullName
+                  Tooltip: =Self.Text
+                  Visible: =!varMenuFechado
+                  Width: =186
+                  Wrap: =false
+                  X: =68
+                  Y: =Parent.Height - 60
+            - lblMenuMail:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =ColorValue(varMenu.Apoio)
+                  Font: =Font.'Open Sans'
+                  Height: =18
+                  PaddingLeft: =0
+                  Size: =8.5
+                  Text: =User().Email
+                  Tooltip: =Self.Text
+                  Visible: =!varMenuFechado
+                  Width: =186
+                  Wrap: =false
+                  X: =68
+                  Y: =Parent.Height - 38
+      - btnMenuConfig:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Height: =1
+            OnSelect: |-
+              =Set(varLogo, "data:image/png;base64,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");
+              If(IsBlank(varMenuItem), Set(varMenuFechado, false); Set(varMenuItem, "inicio"); Set(varMenuGrupo, ""));
+              // troque varMenuEscuro para true e o menu inteiro muda de tema
+              Set(varMenu, If(varMenuEscuro,
+                {Titulo: "Corp Analytics", Subtitulo: "GESTÃO", Fundo: "#0D1016", Texto: "#F3F4F6", Apoio: "#8C93A0", Linha: "#232833", Destaque: "#F3F4F6", TextoDestaque: "#0D1016", Logo: varLogo},
+                {Titulo: "Corp Analytics", Subtitulo: "GESTÃO", Fundo: "#F7F8FA", Texto: "#1F2937", Apoio: "#6B7280", Linha: "#E3E7ED", Destaque: "#111827", TextoDestaque: "#FFFFFF", Logo: varLogo}))
+            Text: =""
+            Visible: =false
+            Width: =1
+      - lblTelaTitulo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =If(varMenuEscuro, RGBA(243, 244, 246, 1), RGBA(31, 41, 55, 1))
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =40
+            PaddingLeft: =0
+            Size: =20
+            Text: |-
+              =Switch(varMenuItem, "inicio", "Início", "projetos", "Projetos", "andamento", "Em andamento", "concluidos", "Concluídos", "indicadores", "Indicadores", "relatorios", "Relatórios", "equipe", "Equipe", "Ajustes")
+            Width: =600
+            X: =conMenu.Width + 32
+            Y: =26
+      - lblTelaSub:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(107, 114, 128, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Normal
+            Height: =26
+            PaddingLeft: =0
+            Size: =11
+            Text: |-
+              ="O conteúdo da sua tela fica aqui. Ele acompanha a largura do menu."
+            Width: =700
+            X: =conMenu.Width + 32
+            Y: =62
+      - btnTelaTema:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Color: =If(varMenuEscuro, RGBA(13, 16, 22, 1), RGBA(255, 255, 255, 1))
+            Fill: =If(varMenuEscuro, RGBA(243, 244, 246, 1), RGBA(17, 24, 39, 1))
+            Font: =Font.'Open Sans'
+            Height: =40
+            HoverFill: =Self.Fill
+            HoverColor: =Self.Color
+            OnSelect: =Set(varMenuEscuro, !varMenuEscuro); Select(btnMenuConfig)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: =If(varMenuEscuro, "Tema claro", "Tema escuro")
+            Width: =140
+            X: =Parent.Width - 172
+            Y: =30
+      - imgTelaArea:
+          Control: Image@2.2.3
+          Properties:
+            Height: =Parent.Height - 140
+            Image: |-
+              ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='" & Round(Self.Width, 0) & "' height='" & Round(Self.Height, 0) & "'><rect x='1' y='1' width='" & (Round(Self.Width, 0) - 2) & "' height='" & (Round(Self.Height, 0) - 2) & "' rx='14' fill='" & If(varMenuEscuro, "#0D1016", "#FFFFFF") & "' stroke='" & varMenu.Linha & "'/></svg>")
+            ImagePosition: =ImagePosition.Stretch
+            Width: =Parent.Width - conMenu.Width - 64
+            X: =conMenu.Width + 32
+            Y: =108
