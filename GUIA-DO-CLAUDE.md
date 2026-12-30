@@ -15,7 +15,7 @@ Fale em português, com frases curtas, **um passo por mensagem**, dizendo onde c
 1. Quais são as telas do aplicativo e como se chamam na árvore de telas? Peça os nomes exatos.
 2. Que nome cada uma deve ter no menu? Alguma fica dentro de outra, como subitem?
 3. Título e subtítulo do menu.
-4. Tema claro ou escuro? Tem uma cor da empresa para o item selecionado?
+4. Tema claro ou escuro? Qual é a cor da empresa, em código, como `#2563EB`?
 5. Tem o logotipo em arquivo PNG?
 6. O conteúdo das telas é posicionado com X e Y ou está em contêineres?
 
@@ -42,7 +42,13 @@ Switch(ThisItem.Id, "inicio", Navigate(TelaInicio), "projetos", Navigate(TelaPro
 
 Se o aplicativo tem uma tela só e troca o conteúdo por variável, use `varMenuItem` na propriedade `Visible` dos blocos.
 
-**Cores, textos e logotipo:** em `btnMenuConfig`, propriedade `OnSelect`. Há um registro para o tema escuro e outro para o claro: `Titulo`, `Subtitulo`, `Fundo`, `Texto`, `Apoio`, `Linha`, `Destaque` (fundo do item selecionado) e `TextoDestaque`. Confira o contraste entre `Destaque` e `TextoDestaque`. Para ficar sempre no escuro, acrescente `Set(varMenuEscuro, true);` no começo.
+**Cores, textos e logotipo:** em `btnMenuConfig`, propriedade `OnSelect`. Há um registro para o tema escuro e outro para o claro: `Titulo`, `Subtitulo`, `Cor`, `Icone`, `Fundo`, `Brilho`, `Botao`, `Texto`, `Apoio`, `Linha`, `TextoDestaque` e `Logo`.
+
+- **Cor da empresa:** troque `#2563EB` em `Set(varMenuCor, "#2563EB")`. Ela vai para o item selecionado, os ícones do tema claro e o degradê do fundo. Use seis dígitos, com `#`.
+- **Contraste:** confira `TextoDestaque` sobre a cor. Se a cor for clara, como amarelo, use um `TextoDestaque` escuro e um `Icone` mais escuro no tema claro.
+- **Degradê:** `Brilho` é a força da cor no fundo, de `"0"` a `"1"`. É um texto: mantenha as aspas e o ponto, senão o Power Apps em português troca por vírgula e o fundo some.
+
+Para ficar sempre no escuro, acrescente `Set(varMenuEscuro, true);` no começo.
 
 **Logotipo:** `varLogo` é um texto `data:image/png;base64,…`. Reduza o arquivo da pessoa para 64 x 64 pixels, converta em base64 e troque por um script. Não mostre esse texto na conversa.
 
@@ -57,7 +63,7 @@ Se o aplicativo tem uma tela só e troca o conteúdo por variável, use `varMenu
 
 ## 5. Abrir espaço para o conteúdo
 
-O menu ocupa 272 pixels aberto e 76 recolhido. O conteúdo da tela precisa acompanhar:
+O menu ocupa 288 pixels aberto e 88 recolhido. O conteúdo da tela precisa acompanhar:
 
 - **X:** `conMenu.Width + 32`
 - **Width:** `Parent.Width - conMenu.Width - 64`

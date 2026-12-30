@@ -1,12 +1,14 @@
 # Menu lateral para Power Apps
 
-Um menu lateral profissional para quem já tem aplicativos no Power Apps. Recolhe para dar espaço à tela, abre subitens, mostra quem está conectado e vem em tema claro e escuro. Não usa conector nem componente externo.
+Um menu lateral profissional para quem já tem aplicativos no Power Apps. Recolhe para dar espaço à tela, abre subitens, mostra quem está conectado, vem em tema claro e escuro e assume a cor da sua empresa. Não usa conector nem componente externo.
 
-Conteúdo do módulo Power Apps com IA da [Biblioteca Executiva](https://analyticscorp.com.br/), da Corp Analytics.
+Parte do módulo Power Apps com IA da [Biblioteca Executiva](https://analyticscorp.com.br/), da Corp Analytics.
 
 ![Menu aberto, tema claro](imagens/claro.jpg)
 
 ![Menu aberto, tema escuro](imagens/escuro.jpg)
+
+![Menu aberto, tema escuro com outra cor](imagens/cor.jpg)
 
 ## Antes de começar
 
@@ -31,11 +33,12 @@ Para conhecer antes de alterar o seu aplicativo, crie um aplicativo em branco e 
 
 | Recurso | Como funciona |
 |---|---|
-| **Recolher e abrir** | Um clique leva o menu de 272 para 76 pixels, e o conteúdo da tela acompanha |
+| **Recolher e abrir** | Um clique leva o menu de 288 para 88 pixels, e o conteúdo da tela acompanha |
 | **Subitens** | "Projetos" abre "Em andamento" e "Concluídos" |
 | **Seções** | Títulos que separam os grupos de telas |
 | **Ícones** | Dez ícones em vetor, desenhados no próprio código |
 | **Tema claro e escuro** | Uma variável muda o menu inteiro |
+| **Cor da empresa** | Uma variável com a cor, e o menu ajusta o destaque, os ícones e o fundo |
 | **Usuário** | Foto, nome e e-mail de quem está conectado |
 | **Teclado** | Os itens recebem foco e têm dica de texto |
 
